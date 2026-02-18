@@ -71,6 +71,9 @@ class Game:
 def load_games(filepath: str = "data/Connections_Data.csv") -> List[Game]:
     """Load all Connections puzzles from the CSV into a list of Game objects.
 
+    Skips any game that does not have exactly 16 valid string words
+    or exactly 4 categories.
+
     Args:
         filepath: Path to the Connections_Data.csv file.
 
@@ -78,7 +81,14 @@ def load_games(filepath: str = "data/Connections_Data.csv") -> List[Game]:
         A list of Game objects, one per puzzle, sorted by game_id.
     """
     df = pd.read_csv(filepath)
+
+    # Ensure Word column is string and drop rows with missing words
+    df = df.dropna(subset=["Word", "Group Name"])
+    df["Word"] = df["Word"].astype(str).str.strip()
+    df["Group Name"] = df["Group Name"].astype(str).str.strip()
+
     games = []
+    skipped_count = 0
 
     for game_id, game_df in df.groupby("Game ID"):
         date = game_df["Puzzle Date"].iloc[0]
@@ -99,10 +109,20 @@ def load_games(filepath: str = "data/Connections_Data.csv") -> List[Game]:
         # Collect all words
         words = game_df["Word"].tolist()
 
+        # Validate: must have exactly 16 words and 4 categories
+        if len(words) != 16 or len(categories) != 4:
+            skipped_count += 1
+            continue
+
+        # Validate: each category must have exactly 4 words
+        if not all(len(cat.words) == 4 for cat in categories):
+            skipped_count += 1
+            continue
+
         # Reconstruct the 4x4 grid from Starting Row / Starting Column
         grid = [[""] * 4 for _ in range(4)]
         for _, row in game_df.iterrows():
-            r = int(row["Starting Row"]) - 1   # Convert to 0-indexed
+            r = int(row["Starting Row"]) - 1
             c = int(row["Starting Column"]) - 1
             grid[r][c] = row["Word"]
 
@@ -114,6 +134,9 @@ def load_games(filepath: str = "data/Connections_Data.csv") -> List[Game]:
             grid=grid
         ))
 
-    # Sort by game_id
     games.sort(key=lambda g: g.game_id)
+
+    if skipped_count > 0:
+        print(f"Note: {skipped_count} malformed puzzle(s) skipped during loading.")
+
     return games
