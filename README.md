@@ -126,3 +126,5 @@ Word embeddings encode semantic relationships as vectors in a continuous space. 
 - scipy>=1.7.0
 
 All written in requirements.txt
+
+---
