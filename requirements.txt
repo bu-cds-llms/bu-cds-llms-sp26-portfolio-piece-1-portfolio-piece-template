@@ -1,0 +1,6 @@
+# Libraries used in the notebook 
+nltk
+numpy
+pandas
+sklearn
+tiktoken
