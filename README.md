@@ -8,7 +8,7 @@
 
 This project builds the core machinery behind modern language models  **from raw text to self-attention**  entirely from scratch in PyTorch, trained on real IMDb movie reviews.
 
-The same mathematical operations that power BERT and GPT are implemented here step by step: tokenization, word embeddings, scaled dot-product attention, and multi-head attention. Rather than treating these as black boxes, every component is written from first principles with detailed explanations of *why* each design choice was made.
+The same mathematical operations that power BERT and GPT are implemented here step by step: tokenization, word embeddings, scaled dotproduct attention, and multihead attention. Rather than treating these as black boxes, every component is written from first principles with detailed explanations of *why* each design choice was made.
 
 ---
 
