@@ -1,0 +1,10 @@
+torch>=2.0
+matplotlib>=3.7
+notebook>=6.0
+
+This project requires the following packages:
+
+Python 3.9+
+PyTorch
+matplotlib
+If running in Google Colab, most dependencies are already pre-installed.
