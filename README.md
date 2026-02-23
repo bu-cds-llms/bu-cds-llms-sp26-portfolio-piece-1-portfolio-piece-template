@@ -23,10 +23,6 @@ This project investigates whether static word embeddings (Word2Vec) combined wit
 ## How to Run
 
 1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/<your-username>/portfolio-piece-1-Angelo-Amato.git
-   cd portfolio-piece-1-Angelo-Amato
-   ```
 
 2. **Install dependencies:**
    ```bash
@@ -40,6 +36,7 @@ This project investigates whether static word embeddings (Word2Vec) combined wit
 
 4. **Ensure the dataset is in place:**
    - Place `Connections_Data.csv` in the `data/` folder.
+   - Data can also be found at this [link](https://www.kaggle.com/datasets/eric27n/the-new-york-times-connections?resource=download) on Kaggle.
 
 5. **Run the notebook:**
    ```bash
